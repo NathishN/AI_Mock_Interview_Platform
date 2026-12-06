@@ -31,7 +31,7 @@ class Settings(BaseSettings):
 
     # Used from phase 3 onwards. Server-side only; never sent to the frontend.
     groq_api_key: str = ""
-    groq_model: str = "qwen/qwen3.8-27b"
+    groq_model: str = "llama-3.3-70b-versatile"
     groq_timeout_seconds: float = 30.0
     groq_max_retries: int = 2
 
