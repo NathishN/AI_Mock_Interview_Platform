@@ -7,7 +7,8 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY . .
-RUN useradd --create-home --uid 1001 appuser && chown -R appuser /app
+RUN sed -i 's/\r$//' ./entrypoint.sh && chmod +x ./entrypoint.sh && \
+    useradd --create-home --uid 1001 appuser && chown -R appuser /app
 USER appuser
 
 EXPOSE 8000

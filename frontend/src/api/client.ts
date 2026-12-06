@@ -21,9 +21,25 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor to handle token expiration
+// Response interceptor to guard against HTML fallback responses & handle token expiration
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const contentType = String(response.headers?.['content-type'] || '');
+    if (contentType.includes('text/html') && typeof response.data === 'string') {
+      const apiErr: any = new Error(
+        'Backend API is not connected. Please deploy the FastAPI backend or set VITE_API_URL / BACKEND_URL.'
+      );
+      apiErr.response = {
+        status: 503,
+        data: {
+          detail:
+            'Backend API is not connected yet. Set VITE_API_URL or BACKEND_URL in your hosting environment variables.',
+        },
+      };
+      return Promise.reject(apiErr);
+    }
+    return response;
+  },
   async (error) => {
     const originalRequest = error.config;
     const isAuthRoute =

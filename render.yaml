@@ -1,10 +1,10 @@
 services:
-  # 1. Backend FastAPI API + Database Migrations & Question Seeding
+  # Unified Full-Stack Web Service (FastAPI API + React Frontend SPA in one service!)
   - type: web
-    name: interviewace-backend
+    name: ai-mock-interview-platform
     env: docker
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     plan: free
     healthCheckPath: /api/v1/health
     envVars:
@@ -16,8 +16,6 @@ services:
           property: connectionString
       - key: JWT_SECRET_KEY
         generateValue: true
-      - key: CORS_ORIGINS
-        value: https://interviewace-frontend.onrender.com
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
@@ -28,20 +26,6 @@ services:
         value: admin@interviewace.ai
       - key: BOOTSTRAP_ADMIN_PASSWORD
         generateValue: true
-
-  # 2. Frontend React SPA Static Site (Free CDN + SPA Rewrite)
-  - type: web
-    name: interviewace-frontend
-    runtime: static
-    buildCommand: cd frontend && npm install && npm run build
-    staticPublishPath: ./frontend/dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_URL
-        value: https://interviewace-backend.onrender.com/api/v1
 
 databases:
   - name: interviewace-db
