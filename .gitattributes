@@ -1,0 +1,4 @@
+# Normalize to LF across platforms, especially for Docker shell scripts
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf

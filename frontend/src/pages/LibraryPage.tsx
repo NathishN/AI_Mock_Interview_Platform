@@ -20,6 +20,7 @@ import { questionsApi, Question } from '../api/questions';
 
 const CATEGORIES = [
   'All',
+  'Technical MCQs',
   'Aptitude',
   'Coding',
   'SQL & Analytics',
@@ -40,6 +41,8 @@ const DIFFICULTIES = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 
 const QUICK_TAG_FILTERS = [
   { id: 'all', label: 'All Curated Questions' },
+  { id: 'technical-mcq', label: '🧠 Technical MCQs (300)' },
+  { id: 'dsa-150', label: '💻 Ultimate 150 DSA Sheet' },
   { id: 'aptitude', label: '🧮 Aptitude & Quant (150)' },
   { id: 'top-30', label: '⭐ Top 30 High Priority' },
   { id: 'master-bank', label: '🏢 Master Bank' },
@@ -161,6 +164,56 @@ export const LibraryPage: React.FC = () => {
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* Ultimate 150 DSA Interview Preparation Sheet Banner */}
+      <div className="rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-gradient-to-r from-blue-50/80 via-indigo-50/60 to-brand-50/70 dark:from-blue-950/40 dark:via-indigo-950/30 dark:to-brand-950/30 p-4 shadow-sm transition-all">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-400">
+              <Code2 className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+              <span>Ultimate 150 DSA Interview Preparation Sheet</span>
+              <span className="text-slate-400">•</span>
+              <span className="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-[10px] font-extrabold uppercase">
+                15 Patterns • Java Code
+              </span>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              Pattern-based problems covering 15 core interview patterns with full Java solutions, 60-day roadmap, and cheat sheets.
+            </p>
+          </div>
+          <Link
+            to="/dsa-path"
+            className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs transition-colors shrink-0 flex items-center gap-1.5 shadow-sm"
+          >
+            Open Dedicated DSA Path →
+          </Link>
+        </div>
+      </div>
+
+      {/* Technical MCQs Action Banner */}
+      <div className="rounded-2xl border border-purple-200 dark:border-purple-900/60 bg-gradient-to-r from-purple-50/80 via-pink-50/40 to-indigo-50/60 dark:from-purple-950/40 dark:via-pink-950/20 dark:to-indigo-950/30 p-4 shadow-sm transition-all">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 dark:text-purple-400">
+              <HelpCircle className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <span>High-Yield Technical MCQs</span>
+              <span className="text-slate-400">•</span>
+              <span className="px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-900/60 text-[10px] font-extrabold uppercase">
+                12 Domains • 300 Questions
+              </span>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              Comprehensive technical MCQs covering Pseudocode & Bitwise, SQL & DBMS, MS Office/Excel, Networks, OS, Java, Python, OOPS, AI, ML, Cloud & Cyber Security.
+            </p>
+          </div>
+          <Link
+            to="/technical-mcq"
+            className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs transition-colors shrink-0 flex items-center gap-1.5 shadow-sm"
+          >
+            Practice MCQs & Timed Exam →
+          </Link>
         </div>
       </div>
 

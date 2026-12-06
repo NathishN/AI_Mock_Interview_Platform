@@ -13,4 +13,21 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    target: 'es2020',
+    chunkSizeWarningLimit: 700,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('recharts')) return 'charts-vendor';
+            if (id.includes('lucide-react')) return 'icons-vendor';
+            if (id.includes('react-router') || id.includes('react-dom') || id.includes('/react/')) {
+              return 'react-vendor';
+            }
+          }
+        },
+      },
+    },
+  },
 })

@@ -44,7 +44,13 @@ class Settings(BaseSettings):
         return self.environment == "production"
 
     @model_validator(mode="after")
-    def _check_production_secrets(self) -> "Settings":
+    def _normalize_and_check(self) -> "Settings":
+        # Normalize cloud PostgreSQL URLs (Render, Railway, Neon, Heroku) to psycopg v3 dialect
+        if self.database_url.startswith("postgres://"):
+            self.database_url = "postgresql+psycopg://" + self.database_url[len("postgres://") :]
+        elif self.database_url.startswith("postgresql://"):
+            self.database_url = "postgresql+psycopg://" + self.database_url[len("postgresql://") :]
+
         if self.is_production:
             if self.jwt_secret_key in _INSECURE_SECRETS or len(self.jwt_secret_key) < 32:
                 raise ValueError(
