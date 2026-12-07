@@ -1,4 +1,8 @@
+from contextlib import asynccontextmanager
+import logging
+import os
 from pathlib import Path
+import threading
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,6 +24,39 @@ from app.api.routes import (
 )
 from app.core.config import get_settings
 
+log = logging.getLogger("app.startup")
+
+
+def _background_seed() -> None:
+    """Seed missing questions in a background thread so Uvicorn binds $PORT immediately."""
+    try:
+        from app.db.session import SessionLocal
+        from app.services.kb import SEED_FILE, load_seed
+        from app.services.question_import import import_questions
+
+        if SEED_FILE.exists():
+            records = load_seed()
+            with SessionLocal() as db:
+                res = import_questions(db, records, update_existing=False)
+            log.info("KB seed completed: ok=%s created=%d skipped=%d", res.ok, res.created, res.skipped)
+    except Exception as exc:
+        log.warning("KB seed skipped/warning: %s", exc)
+
+    try:
+        from app.scripts.seed_production import run_all
+        run_all()
+        log.info("Production supplementary question tracks seeded.")
+    except Exception as exc:
+        log.warning("Production seed warning: %s", exc)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    settings = get_settings()
+    if settings.environment != "test" and os.environ.get("SEED_QUESTIONS", "true").lower() == "true":
+        threading.Thread(target=_background_seed, name="question-seeder", daemon=True).start()
+    yield
+
 
 def create_app() -> FastAPI:
     settings = get_settings()
@@ -29,6 +66,7 @@ def create_app() -> FastAPI:
         docs_url=None if settings.is_production else "/docs",
         redoc_url=None,
         openapi_url=None if settings.is_production else "/openapi.json",
+        lifespan=lifespan,
     )
     app.add_middleware(
         CORSMiddleware,

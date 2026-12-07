@@ -7,7 +7,11 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, 'dist');
 const PORT = Number(process.env.PORT) || 4173;
-const BACKEND_ORIGIN = (process.env.BACKEND_URL || process.env.API_PROXY_TARGET || '').replace(/\/+$/, '');
+const BACKEND_ORIGIN = (
+  process.env.BACKEND_URL ||
+  process.env.API_PROXY_TARGET ||
+  'https://ai-mock-interview-platform.onrender.com'
+).replace(/\/+$/, '');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
